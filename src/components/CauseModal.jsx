@@ -15,7 +15,7 @@ export default function CauseModal({ open, onClose, cause, t, openDonate }) {
   if (!open || !cause) return null;
 
   // Detect dark mode by checking if the white colour is dark
-  const isDark = t.white === '#111111';
+  const isDark = t.white === '#000000';
 
   const handleSupport = () => {
     onClose();

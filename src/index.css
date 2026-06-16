@@ -17,7 +17,7 @@ body {
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   overflow-x: hidden;
-  background: #111111;
+  background: #000000;
 }
 
 #root {
@@ -148,7 +148,7 @@ input:-webkit-autofill:active {
 .np-dark input:-webkit-autofill:hover,
 .np-dark input:-webkit-autofill:focus,
 .np-dark input:-webkit-autofill:active {
-  -webkit-box-shadow: 0 0 0px 1000px #111111 inset !important;
+  -webkit-box-shadow: 0 0 0px 1000px #000000 inset !important;
   -webkit-text-fill-color: #f0f0f0 !important;
 }
 

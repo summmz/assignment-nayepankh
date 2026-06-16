@@ -16,7 +16,7 @@ export const DARK = {
   textFaint:  '#666',
   border:     '#2a2a2a',
   surface:    '#161616',
-  white:      '#111111',
+  white:      '#000000',
   greenLight: 'rgba(29,111,66,0.18)',
   shadow:     '0 4px 20px rgba(0,0,0,0.4)',
   shadowLg:   '0 12px 48px rgba(0,0,0,0.55)',

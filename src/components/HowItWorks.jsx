@@ -3,7 +3,7 @@ import { STEPS } from '../data/constants';
 import { SectionHeader } from './Shared';
 
 function StepCard({ s, t, index, isActive, onClick }) {
-  const isDark = t.white === '#111111';
+  const isDark = t.white === '#000000';
 
   const icons = ['📝', '🤝', '🎓', '🌱'];
 
@@ -78,7 +78,7 @@ function StepCard({ s, t, index, isActive, onClick }) {
 
 export default function HowItWorks({ t }) {
   const [activeStep, setActiveStep] = useState(0);
-  const isDark = t.white === '#111111';
+  const isDark = t.white === '#000000';
   const timerRef = useRef(null);
 
   // Auto-advance steps

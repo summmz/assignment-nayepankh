@@ -16,7 +16,7 @@ export default function Hero({ t, dark, openDonate }) {
     document.getElementById('volunteer')?.scrollIntoView({ behavior: 'smooth' });
 
   const heroBg = dark
-    ? 'linear-gradient(135deg, #0d1f13 0%, #111111 65%)'
+    ? 'linear-gradient(135deg, #0d1f13 0%, #000000 65%)'
     : 'linear-gradient(135deg, #edf7f1 0%, #ffffff 65%)';
 
   return (

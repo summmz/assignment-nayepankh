@@ -6,7 +6,7 @@ function TestimonialCard({ tm, t, index }) {
   const [liked, setLiked] = useState(false);
   const [likeCount, setLikeCount] = useState(Math.floor(Math.random() * 40) + 12);
   const [hovered, setHovered] = useState(false);
-  const isDark = t.white === '#111111';
+  const isDark = t.white === '#000000';
 
   const handleLike = (e) => {
     e.stopPropagation();
@@ -145,7 +145,7 @@ export default function Testimonials({ t }) {
   const [activeFilter, setActiveFilter] = useState('All');
   const filters = ['All', 'Volunteer', 'Intern', 'Community'];
 
-  const isDark = t.white === '#111111';
+  const isDark = t.white === '#000000';
 
   return (
     <section id="testimonials" style={{ padding: '5rem 2rem', background: t.surface }}>
