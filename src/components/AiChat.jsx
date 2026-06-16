@@ -34,25 +34,25 @@ export default function AiChat({ t }) {
     setTyping(true);
 
     try {
-      const apiKey = process.env.REACT_APP_ANTHROPIC_API_KEY;
+      const apiKey = process.env.REACT_APP_GROQ_API_KEY;
 
       if (!apiKey) {
         throw new Error('NO_KEY');
       }
 
-      const res = await fetch('https://api.anthropic.com/v1/messages', {
+      const res = await fetch('https://api.groq.com/openai/v1/chat/completions', {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
-          'x-api-key': apiKey,
-          'anthropic-version': '2023-06-01',
-          'anthropic-dangerous-direct-browser-access': 'true',
+          'Authorization': `Bearer ${apiKey}`,
         },
         body: JSON.stringify({
-          model: 'claude-sonnet-4-6',
+          model: 'llama-3.3-70b-versatile',
           max_tokens: 1000,
-          system: AI_SYSTEM_PROMPT,
-          messages: newHistory,
+          messages: [
+            { role: 'system', content: AI_SYSTEM_PROMPT },
+            ...newHistory,
+          ],
         }),
       });
 
@@ -62,16 +62,16 @@ export default function AiChat({ t }) {
       }
 
       const data  = await res.json();
-      const reply = data.content?.[0]?.text || "Sorry, I couldn't respond right now. Please try again!";
+      const reply = data.choices?.[0]?.message?.content || "Sorry, I couldn't respond right now. Please try again!";
       setHistory(h => [...h, { role: 'assistant', content: reply }]);
       setMessages(m => [...m, { role: 'bot', text: reply }]);
     } catch (err) {
       let errorMsg = 'Oops, something went wrong. Please try again.';
 
       if (err.message === 'NO_KEY') {
-        errorMsg = '⚠️ API key not set. Add REACT_APP_ANTHROPIC_API_KEY to your .env file and restart the server.';
+        errorMsg = '⚠️ API key not set. Add REACT_APP_GROQ_API_KEY to your .env file and restart the server.';
       } else if (err.message?.includes('401')) {
-        errorMsg = '⚠️ Invalid API key. Please check your REACT_APP_ANTHROPIC_API_KEY in the .env file.';
+        errorMsg = '⚠️ Invalid API key. Please check your REACT_APP_GROQ_API_KEY in the .env file.';
       } else if (err.message?.includes('429')) {
         errorMsg = '⚠️ Rate limit reached. Please wait a moment and try again.';
       }
