@@ -112,7 +112,7 @@ export default function Fireflies({ dark }) {
       const [r, g] = c.split(',');
       return `${Math.floor(Number(r) * 0.5)},${Math.floor(Number(g) * 0.4)},30`;
     }),
-  [colors, particles]);
+  [colors, particles, dark]);
 
   return (
     <div ref={elRef} style={{

@@ -164,7 +164,7 @@ export default function Testimonials({ t }) {
               key={f}
               onClick={() => setActiveFilter(f)}
               style={{
-                padding: '7px 18px', borderRadius: 999, border: 'none', cursor: 'pointer',
+                padding: '7px 18px', borderRadius: 999, cursor: 'pointer',
                 fontWeight: 600, fontSize: '0.85rem',
                 background: activeFilter === f ? '#1D6F42' : t.white,
                 color: activeFilter === f ? '#fff' : t.textMuted,
