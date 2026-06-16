@@ -1,0 +1,498 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'Inter', sans-serif;
+  line-height: 1.65;
+  font-size: 16px;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+  background: #111111;
+}
+
+#root {
+  zoom: 0.9;
+}
+
+/* Prevent any element from causing horizontal overflow */
+img, video, iframe, embed, object {
+  max-width: 100%;
+}
+
+/* ── Hide ALL scrollbars everywhere ───────────────── */
+* {
+  scrollbar-width: none;
+  /* Firefox */
+  -ms-overflow-style: none;
+  /* IE / Edge */
+}
+
+*::-webkit-scrollbar {
+  display: none;
+  /* Chrome / Safari / Opera */
+}
+
+/* ── Keyframes ─────────────────────────────────────── */
+@keyframes pulse-dot {
+
+  0%,
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+
+  50% {
+    opacity: 0.4;
+    transform: scale(0.65);
+  }
+}
+
+@keyframes fadein {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slideDown {
+  from {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes bounce-dot {
+
+  0%,
+  60%,
+  100% {
+    transform: translateY(0);
+  }
+
+  30% {
+    transform: translateY(-5px);
+  }
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes modal-in {
+  from {
+    opacity: 0;
+    transform: scale(0.95) translateY(10px);
+  }
+
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+@keyframes toast-in {
+  from {
+    opacity: 0;
+    transform: translateX(-50%) translateY(16px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+  }
+}
+
+@keyframes scroll-top-in {
+  from {
+    opacity: 0;
+    transform: scale(0.7);
+  }
+
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* ── Autofill Fix ─────────────────────────────────── */
+input:-webkit-autofill,
+input:-webkit-autofill:hover,
+input:-webkit-autofill:focus,
+input:-webkit-autofill:active {
+  transition: background-color 5000000s ease-in-out 0s;
+}
+
+.np-dark input:-webkit-autofill,
+.np-dark input:-webkit-autofill:hover,
+.np-dark input:-webkit-autofill:focus,
+.np-dark input:-webkit-autofill:active {
+  -webkit-box-shadow: 0 0 0px 1000px #111111 inset !important;
+  -webkit-text-fill-color: #f0f0f0 !important;
+}
+
+.np-light input:-webkit-autofill,
+.np-light input:-webkit-autofill:hover,
+.np-light input:-webkit-autofill:focus,
+.np-light input:-webkit-autofill:active {
+  -webkit-box-shadow: 0 0 0px 1000px #ffffff inset !important;
+  -webkit-text-fill-color: #1a1a1a !important;
+}
+
+/* ══════════════════════════════════════════════════
+   LARGE DESKTOP (≥ 1280px) — optional max width guards
+   ══════════════════════════════════════════════════ */
+@media (min-width: 1280px) {
+  .np-hero-grid,
+  .np-volunteer-grid,
+  .np-chat-grid {
+    gap: 5rem;
+  }
+}
+
+/* ══════════════════════════════════════════════════
+   TABLET  (≤ 900px)
+   ══════════════════════════════════════════════════ */
+@media (max-width: 900px) {
+
+  /* Hero */
+  .np-hero-grid {
+    grid-template-columns: 1fr !important;
+    gap: 2.5rem !important;
+  }
+
+  .np-hero-visual {
+    max-width: 480px !important;
+    margin: 0 auto !important;
+  }
+
+  /* Volunteer */
+  .np-volunteer-grid {
+    grid-template-columns: 1fr !important;
+    gap: 2.5rem !important;
+  }
+
+  /* AI Chat */
+  .np-chat-grid {
+    grid-template-columns: 1fr !important;
+    gap: 2.5rem !important;
+  }
+
+  /* Footer */
+  .np-footer-grid {
+    grid-template-columns: 1fr 1fr !important;
+    gap: 2rem !important;
+  }
+
+  .np-footer-grid > div:first-child {
+    grid-column: 1 / -1;
+  }
+
+  /* How It Works steps */
+  .np-steps-grid {
+    grid-template-columns: repeat(2, 1fr) !important;
+    gap: 2rem !important;
+  }
+
+  .np-steps-line {
+    display: none !important;
+  }
+
+  /* Navbar padding tightening */
+  .np-navbar {
+    padding: 0 1.25rem !important;
+  }
+}
+
+/* ══════════════════════════════════════════════════
+   MOBILE  (≤ 640px)
+   ══════════════════════════════════════════════════ */
+@media (max-width: 640px) {
+
+  /* ── Global section padding ── */
+  section {
+    padding-left: 1.25rem !important;
+    padding-right: 1.25rem !important;
+    padding-top: 3rem !important;
+    padding-bottom: 3rem !important;
+  }
+
+  /* ── Hero ── */
+  #home {
+    padding-top: 4rem !important;
+    padding-bottom: 3rem !important;
+    min-height: auto !important;
+  }
+
+  .np-hero-grid {
+    text-align: left !important;
+    gap: 2rem !important;
+  }
+
+  .np-hero-visual {
+    display: none !important;
+  }
+
+  .np-hero-stats {
+    display: grid !important;
+    grid-template-columns: 1fr 1fr !important;
+    gap: 0.75rem !important;
+  }
+  .np-hero-stats > div {
+    text-align: center !important;
+    padding: 0.5rem 0 !important;
+  }
+
+  .np-cta-row {
+    flex-direction: column !important;
+    gap: 0.75rem !important;
+  }
+
+  .np-cta-row button,
+  .np-cta-row a {
+    width: 100% !important;
+    justify-content: center !important;
+  }
+
+  /* ── Causes ── */
+  .np-causes-grid {
+    grid-template-columns: repeat(2, 1fr) !important;
+    gap: 0.75rem !important;
+  }
+  .np-cause-card {
+    padding: 1.25rem !important;
+  }
+  .np-cause-card > div:first-child {
+    font-size: 1.8rem !important;
+    width: 44px !important;
+    height: 44px !important;
+    margin-bottom: 0.85rem !important;
+  }
+  .np-cause-card > div:nth-child(2) {
+    font-size: 0.95rem !important;
+    margin-bottom: 0.35rem !important;
+  }
+  .np-cause-card p {
+    font-size: 0.8rem !important;
+    margin-bottom: 1rem !important;
+  }
+
+  /* ── How It Works ── */
+  .np-steps-grid {
+    grid-template-columns: 1fr 1fr !important;
+    gap: 1.25rem !important;
+  }
+
+  .np-steps-line {
+    display: none !important;
+  }
+
+  /* Progress bar pills on small */
+  .np-steps-progress {
+    gap: 4px !important;
+  }
+
+  /* ── Impact — 2 columns on mobile ── */
+  #impact {
+    padding: 3rem 1.25rem !important;
+  }
+
+  #impact > div > div:first-child {
+    text-align: center !important;
+    margin-bottom: 1.75rem !important;
+  }
+
+  #impact h2 {
+    text-align: center !important;
+  }
+
+  #impact p {
+    text-align: center !important;
+    max-width: 100% !important;
+    margin: 0 auto !important;
+  }
+
+  #impact > div > div:last-child {
+    grid-template-columns: repeat(2, 1fr) !important;
+    gap: 0.75rem !important;
+  }
+
+  #impact > div > div:last-child > div {
+    padding: 1rem 0.75rem !important;
+  }
+
+  #impact > div > div:last-child span {
+    font-size: 2rem !important;
+  }
+
+  /* ── Testimonials ── */
+  #testimonials > div > div[style*="grid"] {
+    grid-template-columns: 1fr !important;
+    gap: 1rem !important;
+  }
+
+  /* ── Volunteer form ── */
+  .np-volunteer-grid {
+    gap: 2rem !important;
+  }
+
+  .np-form-row {
+    grid-template-columns: 1fr !important;
+    gap: 0 !important;
+  }
+
+  /* ── AI Chat ── */
+  .np-chat-grid {
+    gap: 2rem !important;
+  }
+
+  /* Chat message area height */
+  .np-chat-messages {
+    height: 260px !important;
+  }
+
+  /* Quick prompt buttons wrapping */
+  .np-chat-quick-prompts {
+    gap: 4px !important;
+  }
+
+  /* ── Footer ── */
+  .np-footer-grid {
+    grid-template-columns: 1fr !important;
+    gap: 1.75rem !important;
+  }
+
+  footer {
+    padding: 3rem 1.25rem 1.5rem !important;
+  }
+
+  /* Footer bottom bar stacking */
+  .np-footer-bottom {
+    flex-direction: column !important;
+    align-items: flex-start !important;
+    gap: 0.75rem !important;
+  }
+
+  /* ── Modal highlight grid ── */
+  .modal-highlights {
+    grid-template-columns: 1fr !important;
+  }
+
+  /* ── Donate banner ── */
+  #donate-banner {
+    padding: 2.5rem 1.25rem !important;
+  }
+
+  /* ── Section header tightening ── */
+  h2 {
+    font-size: clamp(1.5rem, 6vw, 2rem) !important;
+  }
+
+  /* ── Navbar ── */
+  nav {
+    padding: 0 1rem !important;
+  }
+}
+
+/* ══════════════════════════════════════════════════
+   SMALL MOBILE  (≤ 400px)
+   ══════════════════════════════════════════════════ */
+@media (max-width: 400px) {
+
+  /* Even tighter section padding */
+  section {
+    padding-left: 1rem !important;
+    padding-right: 1rem !important;
+  }
+
+  /* How It Works: single column on tiny screens */
+  .np-steps-grid {
+    grid-template-columns: 1fr !important;
+    gap: 1rem !important;
+  }
+
+  /* Impact: single column on tiny screens */
+  #impact > div > div:last-child {
+    grid-template-columns: 1fr 1fr !important;
+  }
+
+  /* Hero stats — compact */
+  .np-hero-stats {
+    gap: 1rem !important;
+  }
+
+  /* Hero h1 minimum size */
+  h1 {
+    font-size: clamp(1.9rem, 8vw, 3rem) !important;
+  }
+
+  h2 {
+    font-size: clamp(1.35rem, 7vw, 1.75rem) !important;
+  }
+
+  /* Chat area height for small phones */
+  .np-chat-messages {
+    height: 220px !important;
+  }
+
+  /* Footer bottom badges wrapping */
+  .np-footer-badges {
+    flex-wrap: wrap !important;
+    gap: 6px !important;
+  }
+
+  /* Donate modal preset amounts: 2 columns */
+  .np-donate-amounts {
+    grid-template-columns: repeat(2, 1fr) !important;
+  }
+
+  /* Toast not overflowing edges */
+  .np-toast {
+    left: 1rem !important;
+    right: 1rem !important;
+    transform: none !important;
+    width: auto !important;
+    white-space: normal !important;
+    text-align: center !important;
+  }
+}
+
+/* ══════════════════════════════════════════════════
+   LANDSCAPE PHONE  (short height, wide viewport)
+   ══════════════════════════════════════════════════ */
+@media (max-height: 500px) and (orientation: landscape) {
+  #home {
+    min-height: auto !important;
+    padding-top: 2rem !important;
+    padding-bottom: 2rem !important;
+  }
+
+  .np-hero-visual {
+    display: none !important;
+  }
+
+  .np-chat-messages {
+    height: 200px !important;
+  }
+}
